@@ -1,0 +1,376 @@
+Mysql: It is the most popularly used free & open source database.
+Database: it is an application which stores a collection of data.
+
+folder: collection of multiple files.
+file: stores the data.
+excel:secure-----100 records(rows)---10sec----1000 records----100sec----10000 records-----200secs.
+
+DBMS:Database Management System
+1. we can store data in the form of tables.
+challenges of DBMS:
+1. relation is not possible for accessing.
+DBMS is basically of 2 types:
+1. RDBMS-Relational database Mgt system.
+2. Non-RDBMS
+
+1. RDBMS:
+-we can store the data in the form of tables & we can handle them by mapping also.
+-It will retrive the data fastly.
+-It performs the operations very effectively.
+-it enables us to implement with tables,columns and indexes.
+Table:Rows(entries) & columns(attributes/elements);indexes.
+
+MySql database:
+1. What is MySql?
+MySql is a relational database management system.
+Mysql is an open source,free of cost.
+It is mainly used for both small and large applications.
+It is very fast, reliable scalable & easy to use.
+2. who uses MySql?
+Huge organisations like facebook, youtube, github,twitter....
+web developers.
+database components:
+1. client
+2. server(online , offline)
+databases: MySql,Oracle
+1. CLI-Command Line Interface
+2. GUI-Graphical User Interface
+----------------------------------------------------------
+1. Mysql database: create,drop,select,show,copy,export/import,utilize info 
+2. Mysql users:create users,drop uses,show,grant
+3.Mysql tables:creating,show,
+alter: to modify the structure of the already existing table.
+ex: table 2X2.--->3X3
+syntax: alter table tablename
+rename: to change the name from older one to newer one.
+syntax: alter table oldtablename rename to newtablename;
+add/delete colum: to add /delete new colmn
+show col:to display colmn details
+rename col: to change the name of colmn
+drop table: delete the table
+4.Mysql views: virtual tables
+create:
+syntax: create view viewname as select statements from tablename;
+update:to update the existing data.
+syntax: update viewname set colname=val1,col2=val2..., coln=valn where condition;
+drop
+rename
+5.Mysql indexes:to improve the speed of operation
+create:
+syntax:create table( col1 datatype primary key,col2 datatype,col3 datatype,.....index(col_name));
+drop,
+show,
+unique
+-----------------------------------------------------
+6. Mysql operators & clauses:
+where:used to filter the records
+Syntax:
+select col1,col2,... from tablename where condition;
+limit:
+distinct,
+order by,
+group by,
+having,
+AND,
+OR,
+like IN,
+ANY,
+NOT,
+NOT EQUAL,
+IS NULL,
+IS NOT NULL,
+BETWEEN,
+UNION
+---------------------------------------------------------
+7. Mysql Joins: join,inner join,outer join,left join,right join,full join,self join,delete join,update join
+8.Mysql keys: unique key,primary key,foreign key,composite key,alternate key
+9. Mysql triggers:create,show,drop,before insert,after insert,before update,after update,before delete,after delete.
+10. Mysql functions & operators: date & time,numeric operations,string operations, aggregate operation.
+------------------------------------------------------------------
+Mysql data types:
+Int-Integer
+float-Decimal
+decimal-decimal
+varchar-string
+boolean-boolean-true/false
+bit-0/1
+string
+----------------------------------------------------------------
+MySql:2 commands
+1.DDL-Data Definition Language
+Create
+Drop
+Alter
+Truncate:add 2 tables
+Comment
+Rename
+2.DML-Data Manipulation Language
+Insert
+Update
+Delete
+Comment
+-----------------------------------------------
+Queries:
+1. Select:select statement is used to select the data from a database.---selected data will be stored in a result table.
+for example:
+table name is Country.
+select * from country
+select states from country
+2. Distinct:it is used to return only distinct(Different)values.
+------------------------------------------------------
+Practical session:
+
+1. creating a database:
+create database <database name>;
+2. using the created database:
+use database name;
+2. show databases;
+show databases;
+3. creating a table:
+syntax:
+create table <table name>(column1 data type,column2 datatype,column3 datatype....columnn data type);
+4. Insert data into that table:
+syntax:
+insert into tablename(col1,col2,col3) values(col1 value,col2 value,col3value);
+
+----------------------------------------------------------------------------------------
+To Do TAsk:
+-->Research about :
+what is database?
+How many types of databases are there?
+how to use database?
+
+1. Download Mysql-----work bench,command line client
+2. create 3 databases.
+3.In each database create 5 tables with 5 records each.
+--------------------------------------------------------------------------------
+Important SQL commands are:
+1. select:
+# selects the data from a database/table.
+Query:syntax
+	select * from tablename       ---display the complete table.
+# selecting particular columns:
+
+	select f_name,quantity from tablename;
+2. Update:
+updating the data in a database/table.
+update fruits set color="Green" where f_name="Apple";
+
+3.Delete-deletes the data from a database/table.
+
+syntax:
+	delete from tablename where condition;
+------------------------------
+4. Drop-deletes the table.
+syntax:
+	drop table tablename;
+
+5.Insert into-inserts new data into a table.
+syntax:
+	insert into tablename(col1 data type(size),col2 data type(size)....) values(colval1,col2val2,col3,val3,....);
+
+6.alter-modifies the table/database.
+--> add, delete, modify on existing table.
+syntax:
+	alter table tablename add column_name datatype;
+-----------------------------------------------------------------
+where clause:is used to filter the records.
+it is also used to extract only those records which satisfies the specific condition.
+
+=,>,<,>=,<=,<>,between,Like,in
+
+MySql AND,OR,NOT operators:
+AND 
+C1 C2 Y
+F F F
+F T F
+T F F
+T T T
+syntax:
+select col1,col2 from tablename where condition1 and condition2 and conditin3....;
+eg:
+select * from fruits where color="Green" and f_name="Kiwi";
+-------------
+OR
+C1 C2 Y
+F F F
+F T T
+T F T
+T T T
+select col1,col2 from tablename where condition1 or condition2 or conditin3....;
+eg:
+select * from fruits where color="Green" or f_name="Apple";
+-------------
+NOT
+A Y
+F T
+eg:
+select * from fruits where not color="Green" and f_name="Apple";
+----------------------
+Orderby:
+used to sort the result-either in ascending or descending.
+syntax:
+select col1,col2 from tablename orderby col1,col2 asc|desc;
+--------------------------------
+insert into:
+used to insert new values/ records in a table.
+
+-------------------------------------------
+IS Null values:
+--> a field with a null value is a field with no value assigned.
+select col_name from table name where col_name is null;
+eg:
+select f_name from fruits where quantity is null;
+select * from fruits where quantity is null;
+------------------------------------
+IS Not Null values:
+
+select col_name from table name where col_name is not null;
+eg:
+select f_name from fruits where quantity is not null;
+select * from fruits where quantity is not null;
+-----------------------
+
+Update-used to modify the existing records of the table.
+syntax:
+update <tablename> set col1=val1,col2=val2 where condition;
+--------------------------------------------------
+delete:used to delete the existing records in a table.
+syntax:
+delete from table_name where condition;
+--------------------------------
+Limit:
+used to specify the number of records to return.
+syntax:
+select col_name from table_name where condition limit number;
+---------------------------------------
+alter:used to add,delete or modify the columns in an existing table
+syntax:
+alter table <tablename> add col_name datatype;
+---------------------------------------------
+Min() & Max()
+Min()-it is a function that returns the smallest value of the selected column.
+Syntax:
+select min(col_name) from tablename where condition;
+eg:
+select min(quantity) from fruits;
+Max()-it is a function that returns the largest value of the selected column.
+Syntax:
+select max(col_name) from tablename where condition;
+eg:
+select max(quantity) from fruits;
+---------------------------------------------------------
+count:
+it is a function which returns the no of rows that matches a specific condition/criterion.
+
+Syntax:
+select count(col_name) from tablename where condition;
+eg:
+select count(quantity) from fruits;
+SUM():
+It is a function that returns the total sum of a column.
+syntax:
+select sum(col_name) from tablename where condition;
+---this is applied only for numeric columns.
+eg:
+select sum(quantity) from fruits;
+
+AVG():
+---function which returns the average of a numeric column.
+Syntax:
+select avg(col_name) from tablename where condition;
+eg:
+select avg(quantity) from fruits;
+--------------------------------------------
+
+like: it is an operator which is used in a where clause to search for a specific pattern of column.
+there are 2 wildcards used in conjunction with the like operator:
+---% represents zero,one or multiple charachters.
+---(_) represents one single character.
+------------------------------------------------
+Between: select the values with in the mentioned /required range.
+syntax: select colname from tablename where colname between val1 and val2;
+--------------------------------------------
+wildcard:
+it is used to substitute one or more characters in a string.
+---it is used along with LIKe operator.
+----Like is used along with the where clause.
+%-represents zero or more characters ----Example: pa% finds name 'pavan'.
+_-represents a single character ---Example: s_t finds "sat".
+-----------------------------------------
+IN operator:
+---allows you to specify multiple values in a where clause.
+---OR conditions.
+Synatx: 
+select col_name from tablename where col_name in (val1,val2....);
+Between Operator:
+---It selects values within the range of given condition.
+syntax:
+select col_name from tablename where col_name between val1 and val2;
+
+---------------------------------------
+To do :
+1. how to insert values into a newly added column of a table.
+2. practice all the operators.
+
+------------------------------------------------
+clauses:
+1. having:
+2. group by:
+3. order by:
+control flow functions:
+1. if():
+2. ifnull():
+3. nullif():
+------------------------------------
+views: vitual table
+constraints:constraints can be specified when the table is created with the create table statement, or after the table is created with the alter statement.
+syntax:
+create table tablename(col1 datatype constraint,
+			col2 datatype constraint,
+			col3 datatype constraint);
+
+1. not null:it ensures that the col cannot have a null value.
+Ex: 
+alter table tablename modify age int not null;
+2. unique:ensure that all values in a col are different(not same).
+3. primary key:identifyies each record in a table uniquely.
+---->unique
+4. foreign key:refers to the primary key which is present in another table.
+----------------------------------------
+Joins:used to combine rows from 2 or more tables based on a relation between them.
+1. inner join:returns the records that match values in both tables.
+2. left join: returns all the records from left table & only the matched records from the right table.
+3. right join: returns all the records from right table & only the matched records from the left table.
+4.self join/cross join: returns all the records from the two tables.
+--------------------------------------
+to do task:
+1. practice all the topics discussed today.
+2. create 1 table name University(courses,departments,subjects,students,student names,stu age).
+3. create another table voter list(voter name,cintactnumber,address,city, education,age).
+-------------------------------------------
+Triggers:
+whenever a new event is updated on a table then it will check the condition and corresponginly it performs triggering(insert,update & delete).
+
+delimiter //
+create trigger age_verification
+before insert on newbatch 
+for each row 
+if new.emp_age<0 then set new.emp_age =0;
+end if; //
+----------------------------------------
+Indexesan index is a data structure that allows us to add indexes in the existing table.
+indexes are used to retrieve the data from the database more quickly & fastly.
+creating an index:
+create  index index_name on tablename(col1,col2);
+unique index:
+create unique index index_name on tablename(col1,col2....);
+-----------------------------------------------------
+1. MySql default port number is 3306.
+2. Difference 
+-------------------------------------------------------------------------
+
+
+
+
+
